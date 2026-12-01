@@ -39,7 +39,7 @@ To create the first admin, set `ADMIN_NAME`, `ADMIN_EMAIL`, and `ADMIN_PASSWORD`
 | `ADMIN_EMAIL` | For admin seed | Initial administrator's email |
 | `ADMIN_PASSWORD` | For admin seed | Initial administrator's password (12+ characters) |
 
-The client uses `VITE_API_URL` optionally; its default is `/api`, proxied to the local API by Vite. `VITE_SOCKET_URL` can point to a separate Socket.IO server; its default is the current site origin. Do not put secrets in client environment variables.
+The client uses `VITE_API_URL` optionally; its default is `/api`, proxied to the local API by Vite. `VITE_SOCKET_URL` can point to a separate Socket.IO server; when omitted, it uses the origin from an absolute `VITE_API_URL`, or the current site origin if no absolute API URL is set. For a static Vercel deployment, deploy the Express API/Socket.IO server separately and set `VITE_API_URL` to its `/api` URL (for example, `https://your-api.example.com/api`) and `VITE_SOCKET_URL` to its origin (for example, `https://your-api.example.com`). On the backend set `CLIENT_ORIGIN` to the deployed frontend origin (for example, `https://your-app.vercel.app`). Rebuild/redeploy the frontend after changing its `VITE_` variables. Do not put secrets in client environment variables.
 
 ## API overview
 
